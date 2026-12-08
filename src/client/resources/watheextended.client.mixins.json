@@ -23,6 +23,7 @@
     "client.noellesroles.GuesserRolePickerMixin",
     "client.noellesroles.GuesserSlotTextureMixin",
     "client.noellesroles.MorphlingSlotTextureMixin",
+    "client.noellesroles.MorphlingScaleMixin",
     "client.noellesroles.SwapperSlotTextureMixin",
     "client.noellesroles.SwapperTextSuppressMixin",
     "client.noellesroles.VoodooSlotTextureMixin",

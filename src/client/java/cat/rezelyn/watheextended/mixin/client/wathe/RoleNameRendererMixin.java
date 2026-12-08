@@ -12,6 +12,7 @@ import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.EntityHitResult;
+import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -21,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Mixin(value = RoleNameRenderer.class, priority = 999)
 public class RoleNameRendererMixin {
@@ -46,7 +48,14 @@ public class RoleNameRendererMixin {
         if (!(ProjectileUtil.getCollision(player, entity -> entity instanceof PlayerEntity, range) instanceof EntityHitResult hit && hit.getEntity() instanceof PlayerEntity target))
             return;
 
-        String pronouns = PronounsCache.get(target.getUuid());
+        UUID shownUuid = target.getUuid();
+        try {
+            MorphlingPlayerComponent morph = MorphlingPlayerComponent.KEY.get(target);
+            if (morph.getMorphTicks() > 0 && morph.disguise != null) shownUuid = morph.disguise;
+        } catch (Throwable ignored) {
+        }
+
+        String pronouns = PronounsCache.get(shownUuid);
         if (pronouns.isEmpty()) return;
         if (target.isInvisible()) return;
         if (nametag.visit((style, string) -> style.isObfuscated() ? Optional.of(true) : Optional.empty(), Style.EMPTY).isPresent()) return;
