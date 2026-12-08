@@ -9,6 +9,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.EntityHitResult;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,11 +20,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Optional;
+
 @Mixin(value = RoleNameRenderer.class, priority = 999)
 public class RoleNameRendererMixin {
 
     @Shadow
     private static float nametagAlpha;
+
+    @Shadow
+    private static Text nametag;
 
     @WrapOperation(method = "renderHud", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;III)I", ordinal = 1))
     private static int watheextended$lowerCohortText(DrawContext ctx, TextRenderer renderer, Text text, int x, int y, int color, Operation<Integer> op) {
@@ -43,6 +49,7 @@ public class RoleNameRendererMixin {
         String pronouns = PronounsCache.get(target.getUuid());
         if (pronouns.isEmpty()) return;
         if (target.isInvisible()) return;
+        if (nametag.visit((style, string) -> style.isObfuscated() ? Optional.of(true) : Optional.empty(), Style.EMPTY).isPresent()) return;
 
         Text pronounsText = Text.literal(pronouns);
         int pronounsWidth = renderer.getWidth(pronounsText);
