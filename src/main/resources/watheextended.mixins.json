@@ -19,6 +19,7 @@
     "wathe.GameFunctionsAdaptiveMixin",
     "wathe.GameFunctionsMixin",
     "wathe.GameFunctionsKillShieldMixin",
+    "wathe.PlayerBodyEntityScaleMixin",
     "CursorSlotMixin",
     "wathe.PlayerMoodComponentNbtMixin",
     "wathe.PlayerMoodDirectAccessor",
